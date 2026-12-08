@@ -17,7 +17,7 @@ jobs:
       - name: Compile LaTeX to PDF
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: cv.tex
+          root_file: cv*.tex
           working_directory: cv/
 
       - name: Install rclone
@@ -30,6 +30,17 @@ jobs:
           mkdir -p ~/.config/rclone
           echo "$RCLONE_CONFIG_DATA" > ~/.config/rclone/rclone.conf
 
-      - name: Upload PDF to Google Drive
+      - name: Upload PDFs to Google Drive
+        # cv.tex -> CV-Farhan-Raditya-Aji.pdf (main link), cv-<name>.tex -> CV-Farhan-Raditya-Aji-<NAME>.pdf
         run: |
-          rclone copyto cv/cv.pdf "gdrive:CV-Farhan-Raditya-Aji.pdf" --drive-root-folder-id "${{ secrets.GDRIVE_FOLDER_ID }}"
+          for pdf in cv/cv*.pdf; do
+            base=$(basename "$pdf" .pdf)
+            if [ "$base" = "cv" ]; then
+              target="CV-Farhan-Raditya-Aji.pdf"
+            else
+              suffix=$(echo "${base#cv-}" | tr '[:lower:]' '[:upper:]')
+              target="CV-Farhan-Raditya-Aji-${suffix}.pdf"
+            fi
+            echo "Uploading $pdf -> $target"
+            rclone copyto "$pdf" "gdrive:$target" --drive-root-folder-id "${{ secrets.GDRIVE_FOLDER_ID }}"
+          done
