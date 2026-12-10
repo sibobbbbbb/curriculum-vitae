@@ -1,0 +1,137 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=0.75in}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{mathptmx} % Menggunakan font mirip Times New Roman seperti di PDF Anda
+
+% Setting warna untuk link
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+}
+
+% Format untuk judul tiap section (EDUCATION, EXPERIENCES, dst)
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\begin{document}
+\thispagestyle{empty} % Menghilangkan nomor halaman
+
+% -- HEADER --
+\begin{center}
+    {\LARGE \textbf{Farhan Raditya Aji}} \\[4pt]
+    {\large Software Engineer \textbar{} Backend \& Full-Stack \textbar{} Workflow Automation} \\[4pt]
+    \href{mailto:raditya0814@gmail.com}{\underline{raditya0814@gmail.com}} \textbar{} 
+    \href{https://github.com/sibobbbbbb}{\underline{github.com/sibobbbbbb}} \textbar{} 
+    \href{https://www.linkedin.com/in/farhan-raditya-aji}{\underline{linkedin.com/in/farhan-raditya-aji}} \textbar{} 
+    \href{https://www.farhanraditya.com/}{\underline{farhanraditya.com}}
+\end{center}
+
+\section*{PROFESSIONAL SUMMARY}
+\noindent
+Software engineer who turns manual, paper-based operations into connected digital systems. At TMMIN (Toyota Motor Manufacturing Indonesia), re-engineering QC daily management into linked apps and a KPI dashboard; previously built REST backends with Spring Boot, TypeScript, and Go on PostgreSQL, Docker, and CI/CD for HR, learning, and community platforms.
+
+\section*{EDUCATION}
+\noindent
+\textbf{Institut Teknologi Bandung \textbar{} Informatics Engineering} \hfill \textbf{July 2022 - August 2026}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item GPA 3.36, specializations in Software System Engineering and Cyber Security
+\end{itemize}
+
+% -- EXPERIENCES --
+\section*{WORK EXPERIENCE}
+\noindent
+\textbf{Software Engineer Intern \textbar{} PT Toyota Motor Manufacturing Indonesia (TMMIN)} \hfill \textbf{August 2026 - Present}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Re-engineered paper-based QC daily management (\textasciitilde53 min of admin per checksheet) into one connected system: 4 Power Apps capture data once at the source and feed a modular KPI dashboard (Vue, Hono, PostgreSQL) built to plug in new modules.
+    \item Shifted defect handling from reactive to proactive by prototyping a dashboard that flags machine measurements nearing their tolerance limit ($\geq$80\%) before they turn into defects, then aligning the IT division and system vendor on requirements to build it into the plant's measurement system.
+    \item Closed a traceability gap of \textasciitilde148 untracked repair hours in 3 weeks by engineering an offline-first Flutter app that logs rework per engine number.
+    \item Centralized supplier quality issues, previously tracked ad hoc with no standard report, follow-up, or performance data, into one automated workflow, handling 30 cases across 23 suppliers since Nov 2026.
+\end{itemize}
+
+\vspace{4pt}
+\noindent
+\textbf{Software Engineer Intern \textbar{} PT. Akhdani Reka Solusi} \hfill \textbf{June 2025 - September 2025}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Collaborated with a fellow intern to develop the Project Management Module for AHER (Akhdani HR), giving management unified visibility over project tracking and task ownership across all internal operations for the first time.
+    \item Designed the Spring Boot REST backend and PostgreSQL schema for work breakdown structures and task hierarchies behind the module.
+    \item Partnered with the UI/UX team to translate design specifications into production-ready Thymeleaf/Bootstrap interfaces, delivering screens that passed stakeholder acceptance testing within the project timeline.
+\end{itemize}
+
+\vspace{4pt}
+\noindent
+\textbf{IT Associates \textbar{} Google Developer Groups on Campus ITB} \hfill \textbf{April 2025 - October 2025}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Co-built and delivered the RESTful API backend for GDGoC ITB's LMS alongside one engineer, enabling core platform operations including user management, course delivery, and event handling.
+    \item Designed and built a task submission system, including a Command Line Interface (CLI) tool published globally via npm, to facilitate efficient and standardized problem set submissions for users.
+    \item Served as the primary backend liaison to the frontend team, defining API contracts and resolving integration blockers to maintain consistent data flow across the platform.
+\end{itemize}
+
+\vspace{4pt}
+\noindent
+\textbf{Frontend Engineer \textbar{} Ganesha Interactive Media (GIM) ITB} \hfill \textbf{Feb 2025 - August 2025}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Delivered GIM ITB's ``Our Works'' archive from zero, replacing manually maintained static pages with a fully dynamic, API-driven content system across four categories (Game, Visual Art, Audio Art, Story).
+    \item Refactored Visual Art and Audio Art into a shared WorkCard component, eliminating duplicated logic across two sections and ensuring visual consistency without parallel maintenance overhead.
+\end{itemize}
+
+\vspace{4pt}
+\noindent
+\textbf{Software Engineer \textbar{} Bandung Tennis Enthusiast (BEAST)} \hfill \textbf{January 2025 - May 2025}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Built BEAST's first digital platform, replacing manual spreadsheet membership tracking, offline event coordination, and trainer notes with a unified web system serving the active sports community.
+    \item Implemented secure user authentication and authorization using JWT and Google OAuth 2.0.
+    \item Designed a normalized PostgreSQL schema with Prisma ORM and deployed the full stack with Docker, establishing CI/CD pipelines that removed manual deployment steps and enabled continuous delivery.
+\end{itemize}
+
+% -- PROJECT --
+\section*{PROJECTS}
+\noindent
+\textbf{Academic Chatbot ITB - RAG-Based System, deployed at \href{https://chat.six.itb.ac.id}{chat.six.itb.ac.id}} \hfill \textbf{Oct 2025 - July 2026}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Built the FastAPI backend and React frontend of a RAG academic chatbot (undergraduate thesis, team of 2), streaming answers over SSE from a hybrid-retrieval AI engine (ChromaDB + BM25).
+    \item Built a non-blocking indexing flow that keeps PostgreSQL and the ChromaDB vector store in sync, so answers always use the latest campus regulations.
+    \item Built answer provenance with document snapshots, so every answer can be traced back to its official source.
+    \item Set up CI/CD (GitHub Actions, GHCR, Docker Compose) with pinned image tags and smoke checks, and load-tested the full stack with Locust and a mock LLM.
+\end{itemize}
+
+\vspace{4pt}
+\noindent
+\textbf{Trading Agents - LLM Agent Trading System} \hfill \textbf{May 2026 - June 2026}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Built a crypto trading agent in Python with a LangGraph pipeline (signal, risk gate, audit log), using Redis for live position state and PostgreSQL for decision audit.
+    \item Added Prometheus metrics (signals, risk rejections, graph latency, PnL) and fixed a race condition where one decision could trigger several orders before position state was saved to Redis.
+    \item Tested the LLM layer over 875 calls in a walk-forward backtest, found it blocked profitable trades, and paused the strategy based on the data.
+\end{itemize}
+
+% -- ADDITIONAL INFORMATION --
+\section*{TECHNICAL SKILLS}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item \textbf{Programming Languages:} Python, Go, Java, JavaScript, TypeScript, Dart.
+    \item \textbf{Frameworks \& Libraries:} Spring Boot, Node.js, Express.js, Hono, FastAPI, React.js, Next.js, Vue.js, Flutter, Tailwind CSS, Bootstrap.
+    \item \textbf{Databases \& Infrastructure:} PostgreSQL, MongoDB, Redis, Docker, Nginx.
+    \item \textbf{AI \& Data:} RAG, LangGraph, LLM APIs (OpenRouter), ChromaDB.
+    \item \textbf{Automation \& Low-Code:} Microsoft Power Platform, SharePoint, Office Scripts.
+    \item \textbf{Tools:} Git (Github/Gitlab), DBeaver, Vercel, Figma, Postman, GitHub Actions, Prometheus, Locust.
+    \item \textbf{Languages:} Indonesian (native), English.
+\end{itemize}
+
+% -- ORGANIZATIONS --
+\section*{ORGANIZATIONS}
+\noindent
+\textbf{Staff of Career Development Division \textbar{} Himpunan Mahasiswa Informatika (HMIF) ITB} \hfill \textbf{August 2024 - July 2025}
+\begin{itemize}[leftmargin=0.25in, topsep=2pt, itemsep=0pt, parsep=2pt]
+    \item Designed and ran career mentoring programs connecting ITB Informatics students with industry alumni, bridging the gap between academic study and professional expectations.
+    \item Coordinated with alumni speakers to deliver career development insights for students.
+    \item Compiled and produced an internship testimonial booklet from senior students' experiences, creating a reusable reference resource for incoming cohorts preparing for their first industry placements.
+\end{itemize}
+
+\end{document}
+
